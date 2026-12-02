@@ -69,45 +69,68 @@ elab "#prüfe " ids:ident* : command => do
 def gerade (n : ℕ) : Prop := ∃ k, n = 2 * k
 def ungerade (n : ℕ) : Prop := ∃ k, n = 2 * k + 1
 
--- Drei Hilfssätze, die Sie später benutzen dürfen (die Beweise müssen Sie nicht verstehen):
+/-
+  Jede Zahl ist gerade oder ungerade. Das beweist man mit vollständiger Induktion
+  (Abschnitt 7). Sie müssen den Beweis jetzt noch nicht lesen, er benutzt aber
+  nur Befehle, die Sie in dieser Datei kennenlernen.
+-/
 theorem gerade_oder_ungerade (n : ℕ) : gerade n ∨ ungerade n := by
-  rcases Nat.even_or_odd' n with ⟨k, h | h⟩
-  · exact Or.inl ⟨k, h⟩
-  · exact Or.inr ⟨k, h⟩
-theorem nicht_beides (n : ℕ) : gerade n → ¬ ungerade n := by
-  rintro ⟨k, hk⟩ ⟨j, hj⟩
-  omega
-theorem gerade_von_nicht_ungerade {n : ℕ} (h : ¬ ungerade n) : gerade n :=
-  (gerade_oder_ungerade n).resolve_right h
+  induction n with
+  | zero =>
+    left
+    rw [gerade]
+    use 0
+  | succ n ih =>
+    rcases ih with hg | hu
+    · right
+      rw [gerade] at hg
+      obtain ⟨k, hk⟩ := hg
+      rw [ungerade]
+      use k
+      rw [hk]
+    · left
+      rw [ungerade] at hu
+      obtain ⟨k, hk⟩ := hu
+      rw [gerade]
+      use k + 1
+      rw [hk]
+      ring
 
 /- ═════════════════════════════════════════════════════════════
    1. Direkter Beweis
    ═════════════════════════════════════════════════════════════
   Muster: Sei F erfüllt. ... Also gilt G.
-  In Lean:
-    intro h               "Sei F erfüllt": die Voraussetzung bekommt den Namen h
-    obtain ⟨k, hk⟩ := h   h sagt "es gibt ein k mit ...": k und die Gleichung hk herausholen
-    exact ⟨w, by omega⟩   Behauptung "es gibt ein k": Zeuge w angeben, den Rest nachrechnen
-  Zum Nachrechnen:  omega  kann lineare Rechnungen (+, Zahl · x),
-                    ring   kann Polynome (x², x·y, ...), nach  subst hk  (n durch 2k+1 ersetzen).
+  In Lean geht man genau diese Schritte, einen nach dem anderen:
+    intro h              "Sei F erfüllt": die Voraussetzung bekommt den Namen h
+    rw [gerade] at h     die Definition von gerade in h einsetzen: h : ∃ k, n = 2 * k
+    obtain ⟨k, hk⟩ := h  das k herausholen, hk ist die Gleichung n = 2 * k
+    rw [gerade]          auch im Ziel die Definition einsetzen: ⊢ ∃ k, ... = 2 * k
+    exact ⟨5 * k, by rw [hk]; ring⟩   den Zeugen 5 * k angeben, n = 10 * k einsetzen, nachrechnen
+  Klicken Sie nach jeder Zeile rechts auf den Zustand: Sie sehen, wie aus der
+  Voraussetzung oben und dem Ziel unten Schritt für Schritt ein Beweis wird.
 -/
 
 -- Beispiel (Folie "Direkter Beweis"): Ist n durch 10 teilbar, dann ist n gerade.
 theorem zehn_gerade (n : ℕ) : 10 ∣ n → gerade n := by
   intro h                  -- Sei n durch 10 teilbar.
-  obtain ⟨k, hk⟩ := h      -- Dann gibt es k mit n = 10 * k.
-  exact ⟨5 * k, by omega⟩  -- Also n = 2 * (5k), d.h. n ist gerade.
+  obtain ⟨u, hu⟩ := h      -- Dann gibt es u mit n = 10 * u.
+  rw [gerade]              -- Zu zeigen: es gibt ein k mit n = 2 * k.
+  exact ⟨5 * u, by rw [hu]; ring⟩  -- Also n = 10u = 2 * (5u), d.h. n ist gerade.
 
 -- ✏️ Aufgabe 1.1: Sind a und b gerade, dann ist a + b gerade.
 theorem summe_gerade (a b : ℕ) : gerade a → gerade b → gerade (a + b) := by
   sorry
 -- #tipp 1 1
 
--- Beispiel: Ist n gerade, dann ist n² gerade. Hier braucht man ring statt omega.
+-- Beispiel: Ist n gerade, dann ist n² gerade.
 theorem quadrat_gerade (n : ℕ) : gerade n → gerade (n ^ 2) := by
   intro h
+  rw [gerade] at h
   obtain ⟨k, hk⟩ := h       -- n = 2k
-  exact ⟨2 * k ^ 2, by subst hk; ring⟩   -- n² = 4k² = 2 · (2k²)
+  rw [gerade]
+  use 2 * k ^ 2             -- n² = 4k² = 2 · (2k²)
+  rw [hk]
+  ring
 
 -- ✏️ Aufgabe 1.2 (Folie "Beispielaufgabe"): Ist n ungerade, dann ist n² + n gerade.
 theorem quadrat_plus_gerade (n : ℕ) : ungerade n → gerade (n ^ 2 + n) := by
@@ -117,17 +140,35 @@ theorem quadrat_plus_gerade (n : ℕ) : ungerade n → gerade (n ^ 2 + n) := by
 /- ═════════════════════════════════════════════════════════════
    2. Kontraposition
    ═════════════════════════════════════════════════════════════
-  Statt F ⟹ G zeigt man ¬G ⟹ ¬F.
-  In Lean:  contrapose! h  dreht die Aussage um: Aus der Voraussetzung h : F und
-  dem Ziel G werden die Voraussetzung h : ¬G und das Ziel ¬F.
+  Statt F → G zeigt man ¬G → ¬F.
+  In Lean ist das der ERSTE Schritt, noch vor intro:
+    contrapose      macht aus dem Ziel F → G das Ziel ¬G → ¬F
+  Danach geht es weiter wie beim direkten Beweis: intro h  heißt jetzt "Sei ¬G erfüllt".
+
+  Auf der Folie wird aus "n ist nicht ungerade" die Aussage "n ist gerade".
+  Warum das stimmt, zeigt dieser Satz. Er ist selbst eine kleine Fallunterscheidung:
 -/
+theorem gerade_von_nicht_ungerade (n : ℕ) : ¬ ungerade n → gerade n := by
+  intro h                                       -- Sei n nicht ungerade.
+  rcases gerade_oder_ungerade n with hg | hu    -- n ist gerade oder ungerade.
+  · exact hg                                    -- Fall gerade: fertig.
+  · contradiction                               -- Fall ungerade: widerspricht h.
 
 -- Beispiel (Folie "Kontraposition"): Ist n² ungerade, dann ist n ungerade.
 theorem quadrat_ungerade (n : ℕ) : ungerade (n ^ 2) → ungerade n := by
-  intro h
-  contrapose! h                                    -- jetzt: h : ¬ ungerade n, Ziel: ¬ ungerade (n²)
-  obtain ⟨k, hk⟩ := gerade_von_nicht_ungerade h   -- n ist nicht ungerade, also gerade: n = 2k
-  exact nicht_beides (n ^ 2) ⟨2 * k ^ 2, by subst hk; ring⟩   -- n² ist gerade, also nicht ungerade
+  contrapose                       -- Ziel jetzt: ¬ ungerade n → ¬ ungerade (n ^ 2)
+  intro h                          -- Sei n nicht ungerade.
+  have hg : gerade n := gerade_von_nicht_ungerade n h   -- Dann ist n gerade.
+  rw [gerade] at hg
+  obtain ⟨k, hk⟩ := hg             -- n = 2k
+  intro hu                         -- Angenommen, n² wäre doch ungerade:
+  rw [ungerade] at hu
+  obtain ⟨j, hj⟩ := hu             -- n² = 2j + 1
+  rw [hk] at hj                    -- (2k)² = 2j + 1
+  have h2 : 2 * (2 * k ^ 2) = 2 * j + 1 := by
+    rw [← hj]
+    ring                           -- links gerade, rechts ungerade
+  omega                            -- Das geht nicht: Widerspruch.
 
 -- ✏️ Aufgabe 2.1: Ist n³ ungerade, dann ist n ungerade.
 theorem kubik_ungerade (n : ℕ) : ungerade (n ^ 3) → ungerade n := by
@@ -295,18 +336,18 @@ theorem zweihoch (n : ℕ) : 2 ^ n ≥ n + 1 := by
 
 /- Daten für Tipps und Prüfstation (verschlüsselt, bitte nicht ändern)
 ⟦0⟧ tvnnf`hfsbef!rvbesbu`qmvt`hfsbef!lvcjl`vohfsbef!ojdiu`esfj!lfjof`lmfjofs`bmt`bmmf!{xfj`ufjmu!ojdiu`jnnfs`lmfjofs!ojdiu`jnnfs`ibmc!rvbesbu`qmvt`esfj!vohfsbef`jgg!hfsbef`qmvt`{xfj!vohfsbef`tvnnf!{xfjipdi}Bmmft!cfxjftfo"!Tjf!cfifsstdifo!kfu{u!bmmf!Cfxfjtnfuipefo!bvt!efn!Lbqjufm/!🎊
-⟦1 1 1⟧ 💢!Bvghbcf!2/2-!Ujqq!2;![xfj!Wpsbvttfu{vohfo;!jousp!ib!ic/!Eboo!cfjef!nju!pcubjo!bvtqbdlfo-!xjf!jn!Cfjtqjfm/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!2!3
-⟦1 1 2⟧ 💢!Bvghbcf!2/2-!Ujqq!3;!Nju!b!>!3y!voe!c!>!3z!jtu!b!,!c!>!3)y!,!z*/!Mfu{uf![fjmf;!fybdu!⟩y!,!z-!cz!pnfhb⟪¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!2!4
-⟦1 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!2/2;¶¶uifpsfn!tvnnf`hfsbef!)b!c!;!№*!;!hfsbef!b!↓!hfsbef!c!↓!hfsbef!)b!,!c*!;>!cz¶!!jousp!ib!ic¶!!pcubjo!⟩y-!iy⟪!;>!ib¶!!pcubjo!⟩z-!iz⟪!;>!ic¶!!fybdu!⟩y!,!z-!cz!pnfhb⟪
-⟦1 2 1⟧ 💢!Bvghbcf!2/3-!Ujqq!2;!Bvgcbv!xjf!jn!Cfjtqjfm!ebwps/!Sfdiofo!Tjf!bvg!Qbqjfs!bvt-!xbt!)3l,2*³!,!)3l,2*!jtu/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!3!3
-⟦1 2 2⟧ 💢!Bvghbcf!2/3-!Ujqq!3;!)3l,2*³!,!)3l,2*!>!5l³!,!7l!,!3!>!3!¸!)3l³!,!4l!,!2*/!Mfu{uf![fjmf;!fybdu!⟩3!+!l!_!3!,!4!+!l!,!2-!cz!tvctu!il<!sjoh⟪¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!3!4
-⟦1 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!2/3;¶¶uifpsfn!rvbesbu`qmvt`hfsbef!)o!;!№*!;!vohfsbef!o!↓!hfsbef!)o!_!3!,!o*!;>!cz¶!!jousp!i¶!!pcubjo!⟩l-!il⟪!;>!i¶!!fybdu!⟩3!+!l!_!3!,!4!+!l!,!2-!cz!tvctu!il<!sjoh⟪
-⟦2 1 1⟧ 💢!Bvghbcf!3/2-!Ujqq!2;!Gbtu!hfobv!xjf!ebt!Cfjtqjfm/!Ovs!efs![fvhf!jo!efs!mfu{ufo![fjmf!åoefsu!tjdi/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!3
-⟦2 1 2⟧ 💢!Bvghbcf!3/2-!Ujqq!3;!)3l*´!>!9l´!>!3!¸!)5l´*/!Mfu{uf![fjmf;!fybdu!ojdiu`cfjeft!)o!_!4*!⟩5!+!l!_!4-!cz!tvctu!il<!sjoh⟪¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!4
-⟦2 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/2;¶¶uifpsfn!lvcjl`vohfsbef!)o!;!№*!;!vohfsbef!)o!_!4*!↓!vohfsbef!o!;>!cz¶!!jousp!i¶!!dpousbqptf"!i¶!!pcubjo!⟩l-!il⟪!;>!hfsbef`wpo`ojdiu`vohfsbef!i¶!!fybdu!ojdiu`cfjeft!)o!_!4*!⟩5!+!l!_!4-!cz!tvctu!il<!sjoh⟪
-⟦2 2 1⟧ 💢!Bvghbcf!3/3-!Ujqq!2;!Xjfefs!jousp!i!voe!dpousbqptf"!i/!Ebobdi!jtu!i!;!4!∤!o-!voe!{v!{fjhfo!jtu!4!∤!o!+!n/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!3
-⟦2 2 2⟧ 💢!Bvghbcf!3/3-!Ujqq!3;!Ufjmu!4!ejf![bim!o-!eboo!bvdi!kfeft!Wjfmgbdif!o!+!n/!Jo!Nbuimjc!ifjàu!ebt!Ewe/ewe/nvm`sjhiu!i!n-!bmtp;!fybdu!Ewe/ewe/nvm`sjhiu!i!n¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!4
-⟦2 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/3;¶¶uifpsfn!ojdiu`esfj!)o!n!;!№*!;!­!4!∤!o!+!n!↓!­!4!∤!o!;>!cz¶!!jousp!i¶!!dpousbqptf"!i¶!!fybdu!Ewe/ewe/nvm`sjhiu!i!n
+⟦1 1 1⟧ 💢!Bvghbcf!2/2-!Ujqq!2;![xfj!Wpsbvttfu{vohfo;!jousp!ib!ic/!Eboo!sx!\hfsbef^!bu!ib!ic!voe!cfjef!nju!pcubjo!bvtqbdlfo/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!2!3
+⟦1 1 2⟧ 💢!Bvghbcf!2/2-!Ujqq!3;!Nju!b!>!3y!voe!c!>!3z!jtu!b!,!c!>!3)y!,!z*/!Bmtp;!sx!\hfsbef^-!vtf!y!,!z-!sx!\iy-!iz^-!sjoh¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!2!4
+⟦1 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!2/2;¶¶uifpsfn!tvnnf`hfsbef!)b!c!;!№*!;!hfsbef!b!↓!hfsbef!c!↓!hfsbef!)b!,!c*!;>!cz¶!!jousp!ib!ic¶!!sx!\hfsbef^!bu!ib!ic¶!!pcubjo!⟩y-!iy⟪!;>!ib¶!!pcubjo!⟩z-!iz⟪!;>!ic¶!!sx!\hfsbef^¶!!vtf!y!,!z¶!!sx!\iy-!iz^¶!!sjoh
+⟦1 2 1⟧ 💢!Bvghbcf!2/3-!Ujqq!2;!Bvgcbv!xjf!jn!Cfjtqjfm!ebwps-!ovs!nju!sx!\vohfsbef^!bu!i/!Sfdiofo!Tjf!bvg!Qbqjfs!bvt-!xbt!)3l,2*³!,!)3l,2*!jtu/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!3!3
+⟦1 2 2⟧ 💢!Bvghbcf!2/3-!Ujqq!3;!)3l,2*³!,!)3l,2*!>!5l³!,!7l!,!3!>!3!¸!)3l³!,!4l!,!2*/!Bmtp;!vtf!3!+!l!_!3!,!4!+!l!,!2-!eboo!sx!\il^!voe!sjoh¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!3!4
+⟦1 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!2/3;¶¶uifpsfn!rvbesbu`qmvt`hfsbef!)o!;!№*!;!vohfsbef!o!↓!hfsbef!)o!_!3!,!o*!;>!cz¶!!jousp!i¶!!sx!\vohfsbef^!bu!i¶!!pcubjo!⟩l-!il⟪!;>!i¶!!sx!\hfsbef^¶!!vtf!3!+!l!_!3!,!4!+!l!,!2¶!!sx!\il^¶!!sjoh
+⟦2 1 1⟧ 💢!Bvghbcf!3/2-!Ujqq!2;!Gbtu!hfobv!xjf!ebt!Cfjtqjfm/!Ovs!ejf![fjmf!nju!ibwf!i3!åoefsu!tjdi;!)3l*´!>!9l´!>!3!¸!)5l´*/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!3
+⟦2 1 2⟧ 💢!Bvghbcf!3/2-!Ujqq!3;!ibwf!i3!;!3!+!)5!+!l!_!4*!>!3!+!k!,!2!;>!cz!sx!\↑!ik^<!sjoh!!voe!ebobdi!pnfhb¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!4
+⟦2 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/2;¶¶uifpsfn!lvcjl`vohfsbef!)o!;!№*!;!vohfsbef!)o!_!4*!↓!vohfsbef!o!;>!cz¶!!dpousbqptf¶!!jousp!i¶!!ibwf!ih!;!hfsbef!o!;>!hfsbef`wpo`ojdiu`vohfsbef!o!i¶!!sx!\hfsbef^!bu!ih¶!!pcubjo!⟩l-!il⟪!;>!ih¶!!jousp!iv¶!!sx!\vohfsbef^!bu!iv¶!!pcubjo!⟩k-!ik⟪!;>!iv¶!!sx!\il^!bu!ik¶!!ibwf!i3!;!3!+!)5!+!l!_!4*!>!3!+!k!,!2!;>!cz¶!!!!sx!\↑!ik^¶!!!!sjoh¶!!pnfhb
+⟦2 2 1⟧ 💢!Bvghbcf!3/3-!Ujqq!2;!Fstu!dpousbqptf/!Mfbo!tusfjdiu!ejf!epqqfmufo!Wfsofjovohfo!hmfjdi!nju;![jfm!jtu!eboo!4!∤!o!↓!4!∤!o!+!n/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!3
+⟦2 2 2⟧ 💢!Bvghbcf!3/3-!Ujqq!3;!jousp!i-!pcubjo!⟩d-!id⟪!;>!i!)bmtp!o!>!4!+!d*-!eboo!vtf!d!+!n-!sx!\id^!voe!sjoh¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!4
+⟦2 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/3;¶¶uifpsfn!ojdiu`esfj!)o!n!;!№*!;!­!4!∤!o!+!n!↓!­!4!∤!o!;>!cz¶!!dpousbqptf¶!!jousp!i¶!!pcubjo!⟩d-!id⟪!;>!i¶!!vtf!d!+!n¶!!sx!\id^¶!!sjoh
 ⟦3 1 1⟧ 💢!Bvghbcf!4/2-!Ujqq!2;!Bvgcbv!xjf!jn!Cfjtqjfm/!Gýs!xfmdift!n!jtu!o!=!n!tjdifs!gbmtdi@¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!4!2!3
 ⟦3 1 2⟧ 💢!Bvghbcf!4/2-!Ujqq!3;!Ofinfo!Tjf!n!>!o;!ibwf!i2!;>!io!o-!eboo!pnfhb/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!4!2!4
 ⟦3 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!4/2;¶¶uifpsfn!lfjof`lmfjofs`bmt`bmmf!;!­!∄!o!;!№-!∁!n!;!№-!o!=!n!;>!cz¶!!jousp!i¶!!pcubjo!⟩o-!io⟪!;>!i¶!!ibwf!i2!;>!io!o¶!!pnfhb
