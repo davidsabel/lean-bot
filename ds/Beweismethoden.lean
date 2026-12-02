@@ -102,10 +102,10 @@ theorem gerade_oder_ungerade (n : ℕ) : gerade n ∨ ungerade n := by
   Muster: Sei F erfüllt. ... Also gilt G.
   In Lean geht man genau diese Schritte, einen nach dem anderen:
     intro h              "Sei F erfüllt": die Voraussetzung bekommt den Namen h
-    rw [gerade] at h     die Definition von gerade in h einsetzen: h : ∃ k, n = 2 * k
-    obtain ⟨k, hk⟩ := h  das k herausholen, hk ist die Gleichung n = 2 * k
-    rw [gerade]          auch im Ziel die Definition einsetzen: ⊢ ∃ k, ... = 2 * k
-    exact ⟨5 * k, by rw [hk]; ring⟩   den Zeugen 5 * k angeben, n = 10 * k einsetzen, nachrechnen
+    obtain ⟨u, hu⟩ := h  das u aus h herausholen, hu ist die Gleichung n = 10 * u
+    rw [gerade]          im Ziel die Definition einsetzen: ⊢ ∃ k, n = 2 * k
+    exact ⟨5 * u, by rw [hu]; ring⟩   für k den Zeugen 5 * u angeben, n = 10 * u einsetzen, nachrechnen
+  Steht gerade in einer Voraussetzung h, setzt rw [gerade] at h die Definition dort ein.
   Klicken Sie nach jeder Zeile rechts auf den Zustand: Sie sehen, wie aus der
   Voraussetzung oben und dem Ziel unten Schritt für Schritt ein Beweis wird.
 -/
