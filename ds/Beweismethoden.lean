@@ -5,9 +5,11 @@ import Mathlib
   Zum Kapitel "Beweise" der Vorlesung Diskrete Strukturen.
 
   Lean ist eine Programmiersprache, die Beweise Schritt für Schritt überprüft.
-  In dieser Datei üben Sie die Beweismethoden aus der Vorlesung: direkter Beweis,
+  In dieser Datei üben Sie die wichtigsten Beweismethoden: direkter Beweis,
   Kontraposition, Widerspruch, Gegenbeispiel, Fallunterscheidung, Äquivalenz
-  und vollständige Induktion. Vorkenntnisse in Lean brauchen Sie nicht.
+  und vollständige Induktion. Zu jeder Methode steht zuerst die Idee und wie man
+  den Beweis auf Papier aufschreibt, danach die Umsetzung in Lean.
+  Vorkenntnisse in Lean brauchen Sie nicht.
 
   So geht es:
     🏁  Scrollen Sie nach unten zur Flagge 🏁. Dort geht es los.
@@ -99,18 +101,46 @@ theorem gerade_oder_ungerade (n : ℕ) : gerade n ∨ ungerade n := by
 /- ═════════════════════════════════════════════════════════════
    1. Direkter Beweis
    ═════════════════════════════════════════════════════════════
-  Muster: Sei F erfüllt. ... Also gilt G.
+  Die Idee: Man will zeigen "Wenn F gilt, dann gilt G", kurz F → G.
+  Dazu nimmt man F als gegeben an und folgert daraus Schritt für Schritt G.
+  Jeder Schritt benutzt nur F, Definitionen und schon bewiesene Aussagen.
+
+  Auf Papier:  Sei F erfüllt. ... Also gilt G.
+
+  Beispiel: Ist n durch 10 teilbar, dann ist n gerade.
+    Beweis: Sei n durch 10 teilbar. Dann gibt es ein u mit n = 10u.
+    Also ist n = 2 · (5u). Mit k = 5u gilt n = 2k, also ist n gerade.
+
   In Lean geht man genau diese Schritte, einen nach dem anderen:
     intro h              "Sei F erfüllt": die Voraussetzung bekommt den Namen h
     obtain ⟨u, hu⟩ := h  das u aus h herausholen, hu ist die Gleichung n = 10 * u
     rw [gerade]          im Ziel die Definition einsetzen: ⊢ ∃ k, n = 2 * k
     exact ⟨5 * u, by rw [hu]; ring⟩   für k den Zeugen 5 * u angeben, n = 10 * u einsetzen, nachrechnen
-  Steht gerade in einer Voraussetzung h, setzt rw [gerade] at h die Definition dort ein.
   Klicken Sie nach jeder Zeile rechts auf den Zustand: Sie sehen, wie aus der
   Voraussetzung oben und dem Ziel unten Schritt für Schritt ein Beweis wird.
+
+  Der wichtigste Befehl: rw
+  rw steht für "rewrite", also "umschreiben". In den eckigen Klammern steht,
+  womit umgeschrieben wird:
+    eine Gleichung, z.B. hu : n = 10 * u    rw [hu] ersetzt jedes n durch 10 * u
+    eine Definition, z.B. gerade            rw [gerade] ersetzt "gerade n" durch "∃ k, n = 2 * k"
+  rw ersetzt immer die linke Seite durch die rechte.
+  Mehrere Umschreibungen hintereinander schreibt man in eine Klammer: rw [hx, hy]
+
+  Ohne "at" schreibt rw das Ziel um (die Zeile mit ⊢).
+  Mit "at" schreibt es stattdessen eine Voraussetzung um:
+    rw [gerade]          Ziel:          ⊢ gerade n     wird  ⊢ ∃ k, n = 2 * k
+    rw [gerade] at h     Voraussetzung: h : gerade a   wird  h : ∃ k, a = 2 * k
+    rw [gerade] at ha hb beides auf einmal in ha und hb
+  Danach holt obtain ⟨x, hx⟩ := h das x heraus, und hx ist die Gleichung a = 2 * x.
+  Zu den Namen: Voraussetzungen heißen in Lean meist h (für "Hypothese").
+  hx ist die Hypothese über x, hk die über k, hu die über u und so weiter.
+  Die Namen kann man frei wählen, das h davor ist nur eine Gewohnheit.
+  So braucht man es in Aufgabe 1.1, wo gerade a und gerade b vorausgesetzt sind.
+  Steht nach dem Umschreiben links und rechts dasselbe, ist das Ziel automatisch bewiesen.
 -/
 
--- Beispiel (Folie "Direkter Beweis"): Ist n durch 10 teilbar, dann ist n gerade.
+-- Beispiel: Ist n durch 10 teilbar, dann ist n gerade.
 theorem zehn_gerade (n : ℕ) : 10 ∣ n → gerade n := by
   intro h                  -- Sei n durch 10 teilbar.
   obtain ⟨u, hu⟩ := h      -- Dann gibt es u mit n = 10 * u.
@@ -132,7 +162,7 @@ theorem quadrat_gerade (n : ℕ) : gerade n → gerade (n ^ 2) := by
   rw [hk]
   ring
 
--- ✏️ Aufgabe 1.2 (Folie "Beispielaufgabe"): Ist n ungerade, dann ist n² + n gerade.
+-- ✏️ Aufgabe 1.2: Ist n ungerade, dann ist n² + n gerade.
 theorem quadrat_plus_gerade (n : ℕ) : ungerade n → gerade (n ^ 2 + n) := by
   sorry
 -- #tipp 1 2
@@ -140,12 +170,22 @@ theorem quadrat_plus_gerade (n : ℕ) : ungerade n → gerade (n ^ 2 + n) := by
 /- ═════════════════════════════════════════════════════════════
    2. Kontraposition
    ═════════════════════════════════════════════════════════════
-  Statt F → G zeigt man ¬G → ¬F.
+  Die Idee: Statt F → G zeigt man ¬G → ¬F ("Wenn G nicht gilt, dann gilt F nicht").
+  Beides ist gleichwertig: Führt F immer zu G, dann kann F nicht gelten, wenn G
+  falsch ist. Und umgekehrt. Das lohnt sich, wenn ¬G leichter zu benutzen ist als F.
+
+  Auf Papier:  Wir zeigen die Kontraposition. Sei G nicht erfüllt. ... Also gilt F nicht.
+
+  Beispiel: Ist n² ungerade, dann ist n ungerade.
+    Direkt ist das unhandlich, denn aus n² = 2m + 1 erfährt man wenig über n.
+    Beweis durch Kontraposition: Sei n nicht ungerade, also gerade, n = 2k.
+    Dann ist n² = 4k² = 2 · (2k²) gerade, also nicht ungerade.
+
   In Lean ist das der ERSTE Schritt, noch vor intro:
     contrapose      macht aus dem Ziel F → G das Ziel ¬G → ¬F
   Danach geht es weiter wie beim direkten Beweis: intro h  heißt jetzt "Sei ¬G erfüllt".
 
-  Auf der Folie wird aus "n ist nicht ungerade" die Aussage "n ist gerade".
+  Im Beispiel wird aus "n ist nicht ungerade" die Aussage "n ist gerade".
   Warum das stimmt, zeigt dieser Satz. Er ist selbst eine kleine Fallunterscheidung:
 -/
 theorem gerade_von_nicht_ungerade (n : ℕ) : ¬ ungerade n → gerade n := by
@@ -154,7 +194,7 @@ theorem gerade_von_nicht_ungerade (n : ℕ) : ¬ ungerade n → gerade n := by
   · exact hg                                    -- Fall gerade: fertig.
   · contradiction                               -- Fall ungerade: widerspricht h.
 
--- Beispiel (Folie "Kontraposition"): Ist n² ungerade, dann ist n ungerade.
+-- Beispiel: Ist n² ungerade, dann ist n ungerade.
 theorem quadrat_ungerade (n : ℕ) : ungerade (n ^ 2) → ungerade n := by
   contrapose                       -- Ziel jetzt: ¬ ungerade n → ¬ ungerade (n ^ 2)
   intro h                          -- Sei n nicht ungerade.
@@ -163,11 +203,9 @@ theorem quadrat_ungerade (n : ℕ) : ungerade (n ^ 2) → ungerade n := by
   obtain ⟨k, hk⟩ := hg             -- n = 2k
   intro hu                         -- Angenommen, n² wäre doch ungerade:
   rw [ungerade] at hu
-  obtain ⟨j, hj⟩ := hu             -- n² = 2j + 1
-  rw [hk] at hj                    -- (2k)² = 2j + 1
-  have h2 : 2 * (2 * k ^ 2) = 2 * j + 1 := by
-    rw [← hj]
-    ring                           -- links gerade, rechts ungerade
+  obtain ⟨m, hm⟩ := hu             -- hm : n² = 2m + 1
+  have h2 : (2 * k) ^ 2 = 2 * (2 * k ^ 2) := by ring   -- (2k)² = 4k² = 2 · (2k²)
+  rw [hk, h2] at hm                -- hm : 2 · (2k²) = 2m + 1, links gerade, rechts ungerade
   omega                            -- Das geht nicht: Widerspruch.
 
 -- ✏️ Aufgabe 2.1: Ist n³ ungerade, dann ist n ungerade.
@@ -175,7 +213,7 @@ theorem kubik_ungerade (n : ℕ) : ungerade (n ^ 3) → ungerade n := by
   sorry
 -- #tipp 2 1
 
--- ✏️ Aufgabe 2.2 (Quiz 2 der Folien): Ist n · m nicht durch 3 teilbar, dann ist n nicht durch 3 teilbar.
+-- ✏️ Aufgabe 2.2: Ist n · m nicht durch 3 teilbar, dann ist n nicht durch 3 teilbar.
 theorem nicht_drei (n m : ℕ) : ¬ 3 ∣ n * m → ¬ 3 ∣ n := by
   sorry
 -- #tipp 2 2
@@ -183,7 +221,17 @@ theorem nicht_drei (n m : ℕ) : ¬ 3 ∣ n * m → ¬ 3 ∣ n := by
 /- ═════════════════════════════════════════════════════════════
    3. Beweis durch Widerspruch
    ═════════════════════════════════════════════════════════════
-  Man nimmt an, die Behauptung wäre falsch, und leitet einen Widerspruch her.
+  Die Idee: Um A zu zeigen, nimmt man an, A wäre falsch, und folgert daraus
+  etwas, das sicher nicht stimmt, z.B. n + 1 ≤ n. Dann war die Annahme falsch,
+  also gilt A. Anders als bei der Kontraposition muss man vorher nicht wissen,
+  welcher Widerspruch herauskommt.
+
+  Auf Papier:  Angenommen, A gilt nicht. ... Widerspruch! Also gilt A.
+
+  Beispiel: Es gibt keine größte natürliche Zahl.
+    Beweis: Angenommen, n wäre die größte natürliche Zahl. Dann wäre auch
+    n + 1 ≤ n. Das ist falsch. Widerspruch!
+
   In Lean ist ¬A dasselbe wie "aus A folgt etwas Falsches".
     intro h      Annahme A (das Gegenteil der Behauptung ¬A)
     omega        findet den Widerspruch in Rechnungen
@@ -202,13 +250,16 @@ theorem keine_kleiner_als_alle : ¬ ∃ n : ℕ, ∀ m : ℕ, n < m := by
 -- #tipp 3 1
 
 /-
-  Der berühmteste Widerspruchsbeweis: √2 ist irrational (Folie "Beispiel").
+  Der berühmteste Widerspruchsbeweis: √2 ist irrational.
   Mathlib kennt den Satz schon:
 -/
 theorem wurzel_zwei : Irrational (Real.sqrt 2) := irrational_sqrt_two
 
 /-
-  Der Kern des Beweises auf der Folie: Aus p² = 2q² folgt, dass 2 ein Teiler von p ist.
+  Die Beweisidee: Angenommen, √2 = p/q als gekürzter Bruch. Dann ist p² = 2q².
+  Also ist p² gerade und damit auch p, etwa p = 2r. Einsetzen gibt 4r² = 2q²,
+  also q² = 2r², also ist auch q gerade. Dann war der Bruch nicht gekürzt. Widerspruch!
+  Der Kern des Beweises: Aus p² = 2q² folgt, dass 2 ein Teiler von p ist.
   Dafür braucht man: Teilt eine Primzahl p², dann teilt sie p.
 -/
 -- Beispiel: Teilt 3 die Zahl p², dann teilt 3 auch p.
@@ -223,7 +274,13 @@ theorem zwei_teilt (p q : ℕ) (h : p ^ 2 = 2 * q ^ 2) : 2 ∣ p := by
 /- ═════════════════════════════════════════════════════════════
    4. Gegenbeispiel
    ═════════════════════════════════════════════════════════════
-  Eine Aussage "für alle n gilt ..." widerlegt man durch EIN Gegenbeispiel.
+  Die Idee: Eine Aussage "für alle n gilt P(n)" ist falsch, sobald es ein einziges n
+  gibt, für das P(n) nicht gilt. Umgekehrt beweisen noch so viele Beispiele, für die
+  es stimmt, gar nichts (siehe das Beispiel unten).
+
+  Auf Papier:  Die Aussage ist falsch, denn für n = 2 gilt ... nicht.
+
+  In Lean:
     intro h              angenommen, es gilt für alle n
     have h1 := h 40      dann auch für n = 40
     norm_num at h1       rechnet h1 aus und findet den Widerspruch
@@ -248,12 +305,19 @@ theorem nicht_immer_halb : ¬ ∀ n : ℕ, gerade n → gerade (n / 2) := by
 /- ═════════════════════════════════════════════════════════════
    5. Fallunterscheidung
    ═════════════════════════════════════════════════════════════
-  Man zeigt die Behauptung in jedem Fall einzeln. Wichtig: keinen Fall vergessen.
+  Die Idee: Man zerlegt die Situation in Fälle, die zusammen alle Möglichkeiten
+  abdecken, z.B. "n ist gerade" und "n ist ungerade". Gilt die Behauptung in
+  jedem Fall, dann gilt sie immer. Wichtig: keinen Fall vergessen.
+
+  Auf Papier:  Fall 1: n ist gerade. ... Fall 2: n ist ungerade. ...
+               In beiden Fällen gilt die Behauptung.
+
+  In Lean:
     rcases (Fall A ∨ Fall B) with h | h    teilt den Beweis in zwei Fälle
     ·                                        leitet den Beweis eines Falls ein
 -/
 
--- Beispiel (Folie "Fallunterscheidung"): Für jede ganze Zahl z gilt z² ≥ 0.
+-- Beispiel: Für jede ganze Zahl z gilt z² ≥ 0.
 theorem quadrat_nichtnegativ (z : ℤ) : 0 ≤ z ^ 2 := by
   rcases le_or_gt 0 z with h | h
   · nlinarith      -- Fall z ≥ 0: Produkt zweier nichtnegativer Zahlen
@@ -275,7 +339,13 @@ theorem quadrat_plus_drei (n : ℕ) : gerade (n ^ 2 + 3 * n) := by
 /- ═════════════════════════════════════════════════════════════
    6. Äquivalenzen
    ═════════════════════════════════════════════════════════════
-  F ⟺ G zeigt man in zwei Richtungen: F ⟹ G und G ⟹ F.
+  Die Idee: F ⟺ G ("F genau dann, wenn G") bedeutet F ⟹ G und G ⟹ F.
+  Man beweist also zwei Implikationen, jede mit einer der Methoden von oben.
+
+  Auf Papier:  "⟹": Sei F erfüllt. ... Also gilt G.
+               "⟸": Sei G erfüllt. ... Also gilt F.
+
+  In Lean:
     constructor     teilt das Ziel F ↔ G in die zwei Richtungen
     n % 2           Rest bei Division durch 2
 -/
@@ -302,8 +372,17 @@ theorem gerade_plus_zwei (n : ℕ) : gerade n ↔ gerade (n + 2) := by
 /- ═════════════════════════════════════════════════════════════
    7. Vollständige Induktion
    ═════════════════════════════════════════════════════════════
-  Man zeigt den Induktionsanfang (n = 0) und den Induktionsschritt
-  (gilt die Aussage für n, dann auch für n + 1).
+  Die Idee: Um P(n) für alle natürlichen Zahlen n zu zeigen, zeigt man zwei Dinge:
+    Induktionsanfang:  P(0) gilt.
+    Induktionsschritt: Gilt P(n), dann gilt auch P(n + 1).
+  Dann gilt P(0), damit P(1), damit P(2) und so weiter für jedes n,
+  wie bei einer Reihe von Dominosteinen.
+
+  Auf Papier:  Induktionsanfang n = 0: ...
+               Induktionsschritt: Es gelte P(n) (Induktionshypothese).
+               Zu zeigen ist P(n + 1): ...
+
+  In Lean:
     induction n with
     | zero => ...            Induktionsanfang
     | succ n ih => ...       Induktionsschritt, ih ist die Induktionshypothese
@@ -343,8 +422,8 @@ theorem zweihoch (n : ℕ) : 2 ^ n ≥ n + 1 := by
 ⟦1 2 2⟧ 💢!Bvghbcf!2/3-!Ujqq!3;!)3l,2*³!,!)3l,2*!>!5l³!,!7l!,!3!>!3!¸!)3l³!,!4l!,!2*/!Bmtp;!vtf!3!+!l!_!3!,!4!+!l!,!2-!eboo!sx!\il^!voe!sjoh¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!2!3!4
 ⟦1 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!2/3;¶¶uifpsfn!rvbesbu`qmvt`hfsbef!)o!;!№*!;!vohfsbef!o!↓!hfsbef!)o!_!3!,!o*!;>!cz¶!!jousp!i¶!!sx!\vohfsbef^!bu!i¶!!pcubjo!⟩l-!il⟪!;>!i¶!!sx!\hfsbef^¶!!vtf!3!+!l!_!3!,!4!+!l!,!2¶!!sx!\il^¶!!sjoh
 ⟦2 1 1⟧ 💢!Bvghbcf!3/2-!Ujqq!2;!Gbtu!hfobv!xjf!ebt!Cfjtqjfm/!Ovs!ejf![fjmf!nju!ibwf!i3!åoefsu!tjdi;!)3l*´!>!9l´!>!3!¸!)5l´*/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!3
-⟦2 1 2⟧ 💢!Bvghbcf!3/2-!Ujqq!3;!ibwf!i3!;!3!+!)5!+!l!_!4*!>!3!+!k!,!2!;>!cz!sx!\↑!ik^<!sjoh!!voe!ebobdi!pnfhb¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!4
-⟦2 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/2;¶¶uifpsfn!lvcjl`vohfsbef!)o!;!№*!;!vohfsbef!)o!_!4*!↓!vohfsbef!o!;>!cz¶!!dpousbqptf¶!!jousp!i¶!!ibwf!ih!;!hfsbef!o!;>!hfsbef`wpo`ojdiu`vohfsbef!o!i¶!!sx!\hfsbef^!bu!ih¶!!pcubjo!⟩l-!il⟪!;>!ih¶!!jousp!iv¶!!sx!\vohfsbef^!bu!iv¶!!pcubjo!⟩k-!ik⟪!;>!iv¶!!sx!\il^!bu!ik¶!!ibwf!i3!;!3!+!)5!+!l!_!4*!>!3!+!k!,!2!;>!cz¶!!!!sx!\↑!ik^¶!!!!sjoh¶!!pnfhb
+⟦2 1 2⟧ 💢!Bvghbcf!3/2-!Ujqq!3;!ibwf!i3!;!)3!+!l*!_!4!>!3!+!)5!+!l!_!4*!;>!cz!sjoh!!eboo!sx!\il-!i3^!bu!in!!voe!pnfhb¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!2!4
+⟦2 1 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/2;¶¶uifpsfn!lvcjl`vohfsbef!)o!;!№*!;!vohfsbef!)o!_!4*!↓!vohfsbef!o!;>!cz¶!!dpousbqptf¶!!jousp!i¶!!ibwf!ih!;!hfsbef!o!;>!hfsbef`wpo`ojdiu`vohfsbef!o!i¶!!sx!\hfsbef^!bu!ih¶!!pcubjo!⟩l-!il⟪!;>!ih¶!!jousp!iv¶!!sx!\vohfsbef^!bu!iv¶!!pcubjo!⟩n-!in⟪!;>!iv¶!!ibwf!i3!;!)3!+!l*!_!4!>!3!+!)5!+!l!_!4*!;>!cz!sjoh¶!!sx!\il-!i3^!bu!in¶!!pnfhb
 ⟦2 2 1⟧ 💢!Bvghbcf!3/3-!Ujqq!2;!Fstu!dpousbqptf/!Mfbo!tusfjdiu!ejf!epqqfmufo!Wfsofjovohfo!hmfjdi!nju;![jfm!jtu!eboo!4!∤!o!↓!4!∤!o!+!n/¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!3
 ⟦2 2 2⟧ 💢!Bvghbcf!3/3-!Ujqq!3;!jousp!i-!pcubjo!⟩d-!id⟪!;>!i!)bmtp!o!>!4!+!d*-!eboo!vtf!d!+!n-!sx!\id^!voe!sjoh¶¶Opdi!fjo!Tdisjuu!xfjufs;!$ujqq!3!3!4
 ⟦2 2 3⟧ 🔒!M÷tvoh!{v!Bvghbcf!3/3;¶¶uifpsfn!ojdiu`esfj!)o!n!;!№*!;!­!4!∤!o!+!n!↓!­!4!∤!o!;>!cz¶!!dpousbqptf¶!!jousp!i¶!!pcubjo!⟩d-!id⟪!;>!i¶!!vtf!d!+!n¶!!sx!\id^¶!!sjoh
