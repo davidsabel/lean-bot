@@ -61,6 +61,65 @@ elab "#prüfe " ids:ident* : command => do
    ═════════════════════════════════════════════════════════════ -/
 
 /- ─────────────────────────────────────────────────────────────
+  Spickzettel: alle Lean-Befehle dieser Datei
+──────────────────────────────────────────────────────────────── -/
+/-
+  Die Befehle werden in den Abschnitten unten an Beispielen erklärt.
+  Hier zum Nachschlagen:
+
+  Voraussetzungen und Ziel
+    intro h              "Sei F erfüllt": aus dem Ziel F → G wird die Voraussetzung h : F, Ziel G
+    obtain ⟨x, hx⟩ := h  aus h : ∃ x, P x das x herausholen, hx : P x
+    use 5                bei einem Ziel ∃ x, P x den Zeugen x = 5 angeben, Ziel ist dann P 5
+    exact ⟨5, ...⟩       dasselbe in einem Schritt: Zeuge und Beweis zusammen
+    exact h              das Ziel ist genau die Voraussetzung h, fertig
+    have h2 : A := ...   eine Zwischenbehauptung A beweisen und als h2 merken
+
+  Umschreiben und Rechnen
+    rw [h]               umschreiben (rewrite), siehe Abschnitt 1
+    ring                 beweist Gleichungen, die nur durch Ausmultiplizieren und
+                         Zusammenfassen folgen, z.B. (a + b)² = a² + 2ab + b²
+    omega                beweist Gleichungen und Ungleichungen mit +, −, Vielfachen,
+                         / und % und findet Widersprüche darin, z.B. 2a = 2b + 1
+    norm_num             rechnet mit konkreten Zahlen, z.B. 40² + 40 + 41 = 41 · 41
+    nlinarith            wie omega, kann aber auch mit Produkten wie z · z umgehen
+    simp                 vereinfacht mit bekannten Regeln, z.B. 0 · 1 = 0
+    subst hk             ersetzt mit hk : n = 2 * k überall n durch 2 * k
+
+  Fälle und Widersprüche
+    contrapose           aus dem Ziel F → G wird ¬G → ¬F (Abschnitt 2)
+    rcases h with h1 | h2   aus h : A ∨ B werden zwei Fälle (Abschnitt 5)
+    left / right         bei einem Ziel A ∨ B zeigt man A bzw. B
+    constructor          teilt ein Ziel A ↔ B in zwei Richtungen (Abschnitt 6)
+    contradiction        fertig, wenn zwei Voraussetzungen sich widersprechen (A und ¬A)
+    induction n with     vollständige Induktion (Abschnitt 7)
+
+  Schreibweisen
+    theorem name (n : ℕ) : Aussage := by   ein Satz mit Namen, danach folgt der Beweis
+    def gerade (n : ℕ) : Prop := ...        eine Definition (hier: was "gerade" heißt)
+    by                   leitet einen Beweis aus Befehlen ein, auch mitten in einer Zeile
+    befehl1; befehl2     zwei Befehle in einer Zeile, nacheinander ausgeführt
+    ·                    Spiegelstrich: beginnt den Beweis eines Falls oder einer Richtung
+    rfl                  "ist offensichtlich gleich", z.B. 2 = 2 * 1
+    a ∣ b                a teilt b (eigenes Zeichen ∣, nicht der senkrechte Strich |)
+    n % 2                Rest von n bei Division durch 2
+    ¬A, A ∧ B, A ∨ B     nicht A, A und B, A oder B
+    A → B, A ↔ B         wenn A dann B, A genau dann wenn B
+    ∀ n, ...  ∃ n, ...   für alle n gilt ..., es gibt ein n mit ...
+
+  Sätze aus Mathlib
+    Mathlib ist eine große Sammlung bewiesener Sätze. Man ruft sie mit ihrem Namen auf,
+    wie eine Formel aus der Formelsammlung:
+    Nat.Prime.dvd_of_dvd_pow   teilt eine Primzahl p die Zahl aⁿ, dann teilt p auch a
+    Nat.prime_two, Nat.prime_three   2 bzw. 3 ist eine Primzahl
+    irrational_sqrt_two        √2 ist irrational
+    le_or_gt 0 z               0 ≤ z oder 0 > z
+    mul_add                    a · (b + c) = a · b + a · c
+    pow_succ                   a^(n+1) = a^n · a
+    Finset.sum_range_succ      von der Summe den letzten Summanden abspalten
+-/
+
+/- ─────────────────────────────────────────────────────────────
   Werkzeugkasten: gerade und ungerade Zahlen
 ──────────────────────────────────────────────────────────────── -/
 /-
@@ -138,6 +197,10 @@ theorem gerade_oder_ungerade (n : ℕ) : gerade n ∨ ungerade n := by
   Die Namen kann man frei wählen, das h davor ist nur eine Gewohnheit.
   So braucht man es in Aufgabe 1.1, wo gerade a und gerade b vorausgesetzt sind.
   Steht nach dem Umschreiben links und rechts dasselbe, ist das Ziel automatisch bewiesen.
+
+  Im Beispiel kommt noch ring dazu. Nach rw [hu] ist das Ziel 10 * u = 2 * (5 * u).
+  ring rechnet beide Seiten aus wie in der Schule (ausmultiplizieren, zusammenfassen)
+  und sieht, dass sie gleich sind.
 -/
 
 -- Beispiel: Ist n durch 10 teilbar, dann ist n gerade.
@@ -184,6 +247,13 @@ theorem quadrat_plus_gerade (n : ℕ) : ungerade n → gerade (n ^ 2 + n) := by
   In Lean ist das der ERSTE Schritt, noch vor intro:
     contrapose      macht aus dem Ziel F → G das Ziel ¬G → ¬F
   Danach geht es weiter wie beim direkten Beweis: intro h  heißt jetzt "Sei ¬G erfüllt".
+
+  Neu im Beispiel ist omega. omega kann mit +, −, Vielfachen wie 2 * k, Division /
+  und Rest % rechnen. Es beweist damit Gleichungen und Ungleichungen und erkennt
+  Widersprüche. Im Beispiel steht am Ende  hm : 2 · (2k²) = 2m + 1.
+  Links steht eine gerade Zahl, rechts eine ungerade. omega sieht, dass das nicht
+  sein kann, und beendet den Beweis. Den Ausdruck k² behandelt omega dabei wie
+  eine einzige unbekannte Zahl. Ausmultiplizieren kann es nicht, dafür nimmt man ring.
 
   Im Beispiel wird aus "n ist nicht ungerade" die Aussage "n ist gerade".
   Warum das stimmt, zeigt dieser Satz. Er ist selbst eine kleine Fallunterscheidung:
