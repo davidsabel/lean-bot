@@ -23,6 +23,15 @@ import Mathlib
 
   Beim ersten Öffnen lädt der Editor die Mathematik-Bibliothek Mathlib.
   Das kann ein bis zwei Minuten dauern.
+
+  Das Zeichen ⊢ (lies: "zeige")
+    Rechts zeigt Lean den Stand des Beweises, zum Beispiel
+        n : ℕ
+        hn : gerade n
+        ⊢ gerade (n + 2)
+    Oberhalb von ⊢ stehen die Voraussetzungen, die Sie benutzen dürfen.
+    Hinter ⊢ steht das Ziel, also das, was noch zu zeigen ist.
+    Auf Papier: "Sei n eine natürliche Zahl und n gerade. Zu zeigen: n + 2 ist gerade."
 -/
 
 

@@ -155,6 +155,13 @@ theorem aufgabe_2_7 (A : Prop) : A → ¬¬A :=
   Statt das Programm direkt hinzuschreiben, kann man es Schritt für Schritt
   bauen lassen. Nach `by` stehen Befehle (Taktiken). Klicke auf die Zeilen:
   Rechts siehst du jeweils, was noch zu zeigen ist (das "Ziel").
+  Das sieht zum Beispiel so aus:
+      A B : Prop
+      h : A ∧ B
+      ⊢ B ∧ A
+  Oberhalb von ⊢ steht, was du schon weißt und benutzen darfst.
+  Hinter ⊢ steht das Ziel. Lies ⊢ einfach als "zeige".
+  Auf Papier hieße das: "Es gilt A und B. Zu zeigen: B und A."
     intro h        nimm die Voraussetzung h an (baut fun h => ...)
     exact t        das Ziel ist genau t
     constructor    Ziel A ∧ B in zwei Ziele A und B zerlegen
