@@ -219,6 +219,19 @@ theorem zehn_gerade (n : ℕ) : 10 ∣ n → gerade n := by
   rw [gerade]              -- Zu zeigen: es gibt ein k mit n = 2 * k.
   exact ⟨5 * u, by rw [hu]; ring⟩  -- Also n = 10u = 2 * (5u), d.h. n ist gerade.
 
+/-
+  Zwei Voraussetzungen: Pfeil statt "und"
+    Auf Papier: "Sind a und b gerade, dann ist a + b gerade."
+    Als Formel wäre das  gerade a ∧ gerade b → gerade (a + b).
+    In Lean schreibt man es meist mit zwei Pfeilen:
+        gerade a → gerade b → gerade (a + b)
+    Gelesen: "Ist a gerade, dann gilt: Ist b gerade, dann ist a + b gerade."
+    Das bedeutet dasselbe. Beide Formeln sind logisch äquivalent,
+    das kann man mit einer Wahrheitstabelle nachprüfen.
+    Der Vorteil in Lean: intro ha hb nimmt beide Voraussetzungen nacheinander an.
+    Man muss kein ∧ auseinandernehmen.
+-/
+
 -- ✏️ Aufgabe 1.1: Sind a und b gerade, dann ist a + b gerade.
 theorem summe_gerade (a b : ℕ) : gerade a → gerade b → gerade (a + b) := by
   sorry
