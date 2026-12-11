@@ -11,7 +11,7 @@ import Lean
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 0 1 2 gibt Tipp 2, #tipp 0 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   Lean ist eine Programmiersprache. Rechts im Fenster siehst du,
   was Lean zu jeder Zeile sagt. Klicke auf eine Zeile mit #eval.
@@ -115,7 +115,7 @@ def bewertung (punkte : Nat) : String :=
 
 theorem test_bewertung : bewertung 49 = "nicht bestanden" ∧ bewertung 50 = "bestanden" := ⟨rfl, rfl⟩
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 0 prüft test_verdreifache test_flaeche test_quadrat test_bewertung
 
 

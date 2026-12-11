@@ -11,7 +11,7 @@ import Lean
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 2 1 2 gibt Tipp 2, #tipp 2 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   In Lean ist eine Aussage ein TYP und ein Beweis ist ein WERT dieses Typs.
   Eine Aussage zu beweisen heißt also: ein Programm schreiben, das den
@@ -199,7 +199,7 @@ theorem aufgabe_2_9 (A B : Prop) : ¬(A ∨ B) → ¬A ∧ ¬B := by
   sorry
 -- #tipp 2 9
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 2 prüft aufgabe_2_1 aufgabe_2_2 aufgabe_2_3 aufgabe_2_4 aufgabe_2_5 aufgabe_2_6 aufgabe_2_7 aufgabe_2_8 aufgabe_2_9
 
 

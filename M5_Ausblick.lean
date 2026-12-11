@@ -11,7 +11,7 @@ import Mathlib
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 5 1 2 gibt Tipp 2, #tipp 5 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   Mathlib ist eine riesige Sammlung formal bewiesener Mathematik
   (über 250 000 Sätze), geschrieben von Hunderten Freiwilligen.
@@ -97,7 +97,7 @@ theorem beispiel_5_3 : Nat.Prime (2 ^ 7 - 1) := by
   und Lean hat ihn genauso geprüft wie deine kleinen Beweise hier.
 -/
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 5 prüft beispiel_5_3
 
 

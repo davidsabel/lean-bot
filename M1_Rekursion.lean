@@ -11,7 +11,7 @@ import Lean
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 1 1 2 gibt Tipp 2, #tipp 1 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   Natürliche Zahlen sind in Lean so gebaut: Jede Zahl ist entweder
   `0` oder `n + 1` (der Nachfolger von n). Funktionen auf Nat
@@ -115,7 +115,7 @@ theorem test_teilmengen : teilmengen 10 = 1024 := rfl
   einfach eine rekursive Funktion, die Beweise zurückgibt.
 -/
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 1 prüft test_summeQuadrate test_fak test_teilmengen
 
 

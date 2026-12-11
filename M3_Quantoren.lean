@@ -11,7 +11,7 @@ import Lean
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 3 1 2 gibt Tipp 2, #tipp 3 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   ∃ x, P x    ist ein Paar ⟨x, Beweis⟩: ein Zeuge x und der Beweis, dass P x gilt.
   ∀ x, P x    ist eine Funktion: Sie bekommt ein x und liefert einen Beweis von P x.
@@ -124,7 +124,7 @@ theorem aufgabe_3_6 : ¬ (∀ n : Nat, gerade n) := by
   sorry
 -- #tipp 3 6
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 3 prüft aufgabe_3_1 aufgabe_3_2 aufgabe_3_3 aufgabe_3_4 aufgabe_3_5 aufgabe_3_6
 
 

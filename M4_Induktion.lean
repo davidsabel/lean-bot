@@ -11,7 +11,7 @@ import Lean
         Lösche die zwei Striche am Anfang, dann erscheint rechts Tipp 1.
         #tipp 4 1 2 gibt Tipp 2, #tipp 4 1 3 die Lösung dieser Aufgabe.
     ✅  Ganz unten steht die Prüfstation. Klicke auf die Zeile #mission:
-        Rechts steht, was noch offen ist, oder dein Code für ILIAS.
+        Rechts steht, was noch offen ist, oder dein Code.
 
   Tests prüfen einzelne Werte. Mit Induktion beweisen wir Aussagen für ALLE n.
 
@@ -132,7 +132,7 @@ theorem summe_verdoppelt (xs : List Nat) : (verdopple xs).sum = 2 * xs.sum := by
   sorry
 -- #tipp 4 4
 
--- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code für ILIAS.
+-- ✅ PRÜFSTATION: Klicke auf die nächste Zeile, rechts steht dann dein Code.
 #mission 4 prüft ungerade_formel teilmengen_formel laenge_bleibt summe_verdoppelt
 
 
