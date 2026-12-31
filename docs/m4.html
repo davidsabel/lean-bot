@@ -2,15 +2,27 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mission 4: Induktion ist Rekursion</title>
 <style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1d1d1f;background:#fafafa}
-header{background:#1f2a44;color:#fff;padding:28px 20px} header div,main,footer{max-width:1000px;margin:auto}
-header h1{margin:0;font-size:1.8rem} header p{margin:.3rem 0 0;opacity:.8}
-main{padding:20px} a{color:#b3261e} img,video{max-width:100%}
-pre,code{background:#f0f0f3;border-radius:4px} pre{padding:10px;overflow:auto}
-footer{padding:20px;color:#666;font-size:.9rem;border-top:1px solid #ddd}
-@media(prefers-color-scheme:dark){body{background:#121417;color:#e8e8ea} pre,code{background:#22252a} a{color:#ff8a80} footer{border-color:#333;color:#999}}
+*{box-sizing:border-box} img,video{max-width:100%} main{max-width:1100px;margin:auto;padding:24px}
+footer{max-width:1100px;margin:auto;padding:20px 24px 40px;font-size:.9rem;opacity:.75}
+.fwai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin:1.4rem 0}
+.fwai-card{margin:0;overflow:hidden;transition:transform .2s,box-shadow .2s} .fwai-card:hover{transform:translateY(-4px)}
+.fwai-card video,.fwai-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.fwai-card figcaption{padding:10px 14px 14px;font-weight:700}
+body{margin:0;background:#0f1b24;color:#dfeaf1;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
+header{padding:46px 24px 30px;background:linear-gradient(135deg,#0f2d3d,#103a33)}
+header div{max-width:1100px;margin:auto}
+.tabs{font-family:ui-monospace,monospace;font-size:.85rem;color:#7fb8c9;margin-bottom:16px}
+.tabs span{background:#0b2230;padding:6px 12px;border-radius:8px 8px 0 0;margin-right:4px}
+.tabs span.an{background:#14343f;color:#e8fbff}
+h1{margin:0;font-size:clamp(1.9rem,4.6vw,3.2rem);color:#e8fbff}
+h1::before{content:"⊢ ";color:#4fe3b0}
+header p{color:#9fd8c8;font-family:ui-monospace,monospace}
+main{background:#13232e;border-radius:14px;margin-top:22px;border:1px solid #23404d}
+a{color:#4fe3b0}
+pre,code{font-family:ui-monospace,"JetBrains Mono",monospace;background:#0b1820;color:#cfe9ff;border-radius:6px} pre{padding:12px;overflow:auto;border-left:3px solid #4fe3b0}
+@media(prefers-color-scheme:light){body{background:#eef5f4;color:#14262e}main{background:#fff;border-color:#cfe2df}pre,code{background:#f1f7f6;color:#123}}
 </style></head><body>
-<header><div><h1>Mission 4: Induktion ist Rekursion</h1><p>Lean-Bot: Beweisen ist Programmieren</p></div></header>
+<header><div><div class="tabs"><span class="an">Mission.lean</span><span>Beweis.lean</span></div><h1>Mission 4: Induktion ist Rekursion</h1><p>Lean-Bot: Beweisen ist Programmieren</p></div></header>
 <main>
 
 <style>
@@ -55,5 +67,5 @@ footer{padding:20px;color:#666;font-size:.9rem;border-top:1px solid #ddd}
 <script src="leanbot.js"></script>
 
 </main>
-<footer>David Sabel · <a href="https://davidsabel.de">Impressum &amp; Datenschutz</a></footer>
+<footer>David Sabel · <a href="https://davidsabel.de">davidsabel.de</a></footer>
 </body></html>
