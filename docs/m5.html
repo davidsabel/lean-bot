@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission 5: Ausblick</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1d1d1f;background:#fafafa}
+header{background:#1f2a44;color:#fff;padding:28px 20px} header div,main,footer{max-width:1000px;margin:auto}
+header h1{margin:0;font-size:1.8rem} header p{margin:.3rem 0 0;opacity:.8}
+main{padding:20px} a{color:#b3261e} img,video{max-width:100%}
+pre,code{background:#f0f0f3;border-radius:4px} pre{padding:10px;overflow:auto}
+footer{padding:20px;color:#666;font-size:.9rem;border-top:1px solid #ddd}
+@media(prefers-color-scheme:dark){body{background:#121417;color:#e8e8ea} pre,code{background:#22252a} a{color:#ff8a80} footer{border-color:#333;color:#999}}
+</style></head><body>
+<header><div><h1>Mission 5: Ausblick</h1><p>Lean-Bot: Beweisen ist Programmieren</p></div></header>
+<main>
+
+<style>
+.lb-video { display:block; width:100%; max-width:900px; aspect-ratio:16/9; border-radius:8px; background:#000; margin:.5rem 0 1.2rem; }
+.lb-pic { float:right; width:200px; height:200px; object-fit:cover; border-radius:8px; margin:0 0 1rem 1.2rem; }
+.lb-text::after { content:''; display:block; clear:both; }
+@media (max-width:576px) { .lb-pic { width:120px; height:120px; } }
+.lb-page.locked .lb-body { display:none; }
+.lb-page:not(.locked) .lb-locked { display:none; }
+.lb-locked { font-size:1.1rem; padding:1rem; border:1px solid rgba(128,128,128,.35); border-radius:10px; }
+.lb-code { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.5rem 0 1rem; }
+.lb-code input { max-width:14rem; font-family:monospace; }
+.lb-msg { font-weight:600; }
+.lb-open { margin:.3rem 0 .8rem; }
+.lb-list { list-style:none; padding:0; }
+.lb-list li { padding:.35rem 0; font-size:1.05rem; }
+.lb-list li.locked a { pointer-events:none; opacity:.5; text-decoration:none; }
+.lb-pager { display:flex; justify-content:space-between; margin-top:1.5rem; }
+</style>
+
+<div>
+<p><a href="index.html">← Kursübersicht</a></p>
+<div class="lb-page" data-m="5">
+  <div class="lb-locked">🔒 Diese Mission ist noch gesperrt. Schließen Sie zuerst <a href="m4.html">Mission 4</a> ab.</div>
+  <div class="lb-body">
+<video class="lb-video" controls preload="none" poster="media/m5_poster.jpg" src="media/m5.mp4"></video>
+<div class="lb-text"><img class="lb-pic" src="media/m5.jpg" alt="">
+<p>Mathlib ist eine riesige Bibliothek formal bewiesener Mathematik. Sie sehen Euklids Beweis, dass es unendlich viele Primzahlen gibt, als Lean-Programm und finden die Aussage der Riemannschen Vermutung in der Bibliothek.</p>
+<p>Hinweis: Beim ersten Öffnen lädt der Editor die Bibliothek. Das kann ein bis zwei Minuten dauern.</p>
+<p><a class="btn btn-primary lb-open" target="_blank" rel="noopener" href="https://live.lean-lang.org/#url=https%3A%2F%2Fgithub.com%2Fdavidsabel%2Flean-bot%2Fblob%2Fmain%2FM5_Ausblick.lean">Mission 5 im Browser öffnen</a></p>
+<p><strong>Mission abschließen:</strong> Ganz unten in der Datei steht die Prüfstation. Klicken Sie auf die Zeile <code>#mission …</code>. Rechts zeigt Lean dann entweder, welche Aufgaben noch offen sind, oder „✅ Mission geschafft!“ mit Ihrem Code der Form <code>LEMMA-XXXXX</code>. Geben Sie ihn hier ein:</p>
+<form class="lb-code" data-m="5"><input class="form-control" placeholder="LEMMA-XXXXX" aria-label="Code" autocomplete="off"> <button class="btn btn-success" type="submit">Mission abschließen</button> <span class="lb-msg"></span></form><p class="lb-next"><strong>✅ Geschafft!</strong> <a class="btn btn-primary" href="geschafft.html">Zur Abschlussseite →</a></p>
+<p><strong>Wie geht es weiter?</strong></p>
+<ul>
+<li><em>Functional Programming in Lean</em> (kostenloses Buch, lean-lang.org): Lean als Programmiersprache</li>
+<li><em>Mathematics in Lean</em> (kostenlos): Mathematik mit Mathlib</li>
+<li><em>Theorem Proving in Lean 4</em> (kostenlos): die Logik hinter Lean</li>
+</ul>
+</div>
+  </div>
+</div>
+<div class="lb-pager"><a href="m4.html">← zurück</a><a href="index.html">Übersicht</a></div>
+</div>
+<script src="leanbot.js"></script>
+
+</main>
+<footer>David Sabel · <a href="https://www.cs.hs-rm.de/~sabel/funwithai/index.html">Fun with AI</a> · <a href="https://davidsabel.de">Impressum &amp; Datenschutz</a></footer>
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geschafft!</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1d1d1f;background:#fafafa}
+header{background:#1f2a44;color:#fff;padding:28px 20px} header div,main,footer{max-width:1000px;margin:auto}
+header h1{margin:0;font-size:1.8rem} header p{margin:.3rem 0 0;opacity:.8}
+main{padding:20px} a{color:#b3261e} img,video{max-width:100%}
+pre,code{background:#f0f0f3;border-radius:4px} pre{padding:10px;overflow:auto}
+footer{padding:20px;color:#666;font-size:.9rem;border-top:1px solid #ddd}
+@media(prefers-color-scheme:dark){body{background:#121417;color:#e8e8ea} pre,code{background:#22252a} a{color:#ff8a80} footer{border-color:#333;color:#999}}
+</style></head><body>
+<header><div><h1>Geschafft!</h1><p>Lean-Bot: Beweisen ist Programmieren</p></div></header>
+<main>
+
+<style>
+.lb-video { display:block; width:100%; max-width:900px; aspect-ratio:16/9; border-radius:8px; background:#000; margin:.5rem 0 1.2rem; }
+.lb-pic { float:right; width:200px; height:200px; object-fit:cover; border-radius:8px; margin:0 0 1rem 1.2rem; }
+.lb-text::after { content:''; display:block; clear:both; }
+@media (max-width:576px) { .lb-pic { width:120px; height:120px; } }
+.lb-page.locked .lb-body { display:none; }
+.lb-page:not(.locked) .lb-locked { display:none; }
+.lb-locked { font-size:1.1rem; padding:1rem; border:1px solid rgba(128,128,128,.35); border-radius:10px; }
+.lb-code { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.5rem 0 1rem; }
+.lb-code input { max-width:14rem; font-family:monospace; }
+.lb-msg { font-weight:600; }
+.lb-open { margin:.3rem 0 .8rem; }
+.lb-list { list-style:none; padding:0; }
+.lb-list li { padding:.35rem 0; font-size:1.05rem; }
+.lb-list li.locked a { pointer-events:none; opacity:.5; text-decoration:none; }
+.lb-pager { display:flex; justify-content:space-between; margin-top:1.5rem; }
+</style>
+
+<div>
+<p><a href="index.html">← Kursübersicht</a></p>
+<div class="lb-page" data-m="6">
+  <div class="lb-locked">🔒 Diese Seite wird freigeschaltet, wenn Sie alle sechs Missionen abgeschlossen haben.</div>
+  <div class="lb-body"><video class="lb-video" controls preload="none" poster="media/geschafft_poster.jpg" src="media/geschafft.mp4"></video>
+<div class="lb-text"><img class="lb-pic" src="media/geschafft.jpg" alt="">
+<p>Herzlichen Glückwunsch! Sie haben alle sechs Missionen abgeschlossen.</p>
+<p><strong>Das können Sie jetzt:</strong></p>
+<ul>
+<li>in Lean rechnen und rekursive Funktionen schreiben</li>
+<li>Aussagen als Typen lesen und Beweise als Programme schreiben</li>
+<li>mit Quantoren umgehen und Beweise per Induktion führen</li>
+<li>sich in Mathlib, der großen Bibliothek formal bewiesener Mathematik, zurechtfinden</li>
+</ul>
+<p><strong>Und im Studium?</strong> Vollständige Induktion, Beweise mit Fallunterscheidung und Aussagen mit Quantoren begegnen Ihnen in den Mathematik- und Theorie-Veranstaltungen immer wieder. Wenn Sie bei einem Übungsbeweis unsicher sind, ob jeder Schritt stimmt, können Sie ihn in Lean nachbauen. Lean lässt keine Lücke durchgehen.</p>
+<p><strong>Wie geht es weiter?</strong></p>
+<ul>
+<li><em>Natural Number Game</em> (im Browser spielbar): Rechenregeln der natürlichen Zahlen Schritt für Schritt selbst beweisen</li>
+<li><em>Functional Programming in Lean</em>, <em>Mathematics in Lean</em> und <em>Theorem Proving in Lean 4</em> (alle kostenlos auf lean-lang.org)</li>
+<li>Lean auf dem eigenen Rechner: Visual Studio Code mit der Erweiterung „Lean 4“ installieren</li>
+</ul>
+<p><em>Lemma sagt: „Beweisen ist Programmieren. Und Sie können jetzt beides!“</em></p></div></div>
+</div>
+</div>
+<script src="leanbot.js"></script>
+
+</main>
+<footer>David Sabel · <a href="https://www.cs.hs-rm.de/~sabel/funwithai/index.html">Fun with AI</a> · <a href="https://davidsabel.de">Impressum &amp; Datenschutz</a></footer>
+</body></html>

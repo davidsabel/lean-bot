@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean-Bot: Beweisen ist Programmieren</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1d1d1f;background:#fafafa}
+header{background:#1f2a44;color:#fff;padding:28px 20px} header div,main,footer{max-width:1000px;margin:auto}
+header h1{margin:0;font-size:1.8rem} header p{margin:.3rem 0 0;opacity:.8}
+main{padding:20px} a{color:#b3261e} img,video{max-width:100%}
+pre,code{background:#f0f0f3;border-radius:4px} pre{padding:10px;overflow:auto}
+footer{padding:20px;color:#666;font-size:.9rem;border-top:1px solid #ddd}
+@media(prefers-color-scheme:dark){body{background:#121417;color:#e8e8ea} pre,code{background:#22252a} a{color:#ff8a80} footer{border-color:#333;color:#999}}
+</style></head><body>
+<header><div><h1>Lean-Bot: Beweisen ist Programmieren</h1><p>Ein Selbstlernkurs (auf Deutsch)</p></div></header>
+<main>
+
+<style>
+.lb-video { display:block; width:100%; max-width:900px; aspect-ratio:16/9; border-radius:8px; background:#000; margin:.5rem 0 1.2rem; }
+.lb-pic { float:right; width:200px; height:200px; object-fit:cover; border-radius:8px; margin:0 0 1rem 1.2rem; }
+.lb-text::after { content:''; display:block; clear:both; }
+@media (max-width:576px) { .lb-pic { width:120px; height:120px; } }
+.lb-page.locked .lb-body { display:none; }
+.lb-page:not(.locked) .lb-locked { display:none; }
+.lb-locked { font-size:1.1rem; padding:1rem; border:1px solid rgba(128,128,128,.35); border-radius:10px; }
+.lb-code { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.5rem 0 1rem; }
+.lb-code input { max-width:14rem; font-family:monospace; }
+.lb-msg { font-weight:600; }
+.lb-open { margin:.3rem 0 .8rem; }
+.lb-list { list-style:none; padding:0; }
+.lb-list li { padding:.35rem 0; font-size:1.05rem; }
+.lb-list li.locked a { pointer-events:none; opacity:.5; text-decoration:none; }
+.lb-pager { display:flex; justify-content:space-between; margin-top:1.5rem; }
+</style>
+
+<div>
+  <p><a href="https://www.cs.hs-rm.de/~sabel/funwithai/index.html">← Fun with AI</a></p>
+<video class="lb-video" controls preload="none" poster="media/trailer_poster.jpg" src="media/trailer.mp4"></video>
+<div class="lb-text"><img class="lb-pic" src="media/titel.jpg" alt="">
+<p>Sie programmieren gern? Dann können Sie auch beweisen.</p>
+<p><strong>Lean</strong> ist eine Programmiersprache, in der man nicht nur Programme schreibt, sondern auch beweist, dass sie stimmen. Ein Beweis ist in Lean ein Programm, und Lean prüft es so streng wie ein Compiler. Genau mit diesem Werkzeug wurde im November 2026 ein Beweis der Riemannschen Vermutung geprüft, eines der berühmtesten offenen Probleme der Mathematik.</p>
+<p>In diesem Selbstlernkurs probieren Sie das selbst aus, in Ihrem eigenen Tempo und wann Sie wollen:</p>
+<ul>
+<li><strong>Keine Installation.</strong> Alles läuft im Browser auf live.lean-lang.org.</li>
+<li><strong>Kleine Schritte.</strong> Sechs Missionen, jede dauert etwa 20 bis 40 Minuten.</li>
+<li><strong>Sofortige Rückmeldung.</strong> Rechts im Fenster sagt Lean Ihnen, ob Ihr Beweis stimmt. Ein Häkchen ohne rote Meldung heißt: bewiesen.</li>
+</ul>
+<h5>Worum es in diesem Kurs geht</h5>
+<p>Der Kurs soll Ihnen einen ersten Eindruck davon geben, was Lean ist und wie man durch Programmieren beweist. Sie sehen, wie aus einer mathematischen Aussage ein Typ wird und aus einem Beweis ein Programm, das Lean prüft. Sie schreiben kleine Funktionen, testen sie und beweisen dann Eigenschaften davon. Am Ende wissen Sie, wie sich ein Beweis in Lean anfühlt und warum ein Computer einen Beweis überhaupt prüfen kann.</p>
+<p>Der Kurs ist ein Appetithappen. Er will neugierig machen und Lust auf mehr wecken. Er ist kein vollständiger Lean-Kurs und erklärt nicht jedes Detail. Viele Dinge sehen Sie nur einmal kurz, manches benutzen Sie, ohne dass genau erklärt wird, wie es im Inneren funktioniert. Das ist Absicht: Es geht um den groben Überblick und um das Ausprobieren, nicht um Vollständigkeit. Wenn Sie danach tiefer einsteigen möchten, finden Sie in Mission 5 Hinweise, wie es weitergeht.</p>
+<h5>Was Sie mitbringen sollten</h5>
+<ul>
+<li><strong>Etwas Programmiererfahrung</strong> in irgendeiner Sprache: Sie wissen, was eine Funktion, ein Parameter und ein Rückgabewert ist, und haben schon einmal eine Fehlermeldung gelesen.</li>
+<li><strong>Rekursion</strong> sollte Ihnen nicht ganz fremd sein. Mission 1 frischt sie aber noch einmal auf.</li>
+<li><strong>Etwas Mathematik:</strong> Aussagenlogik (und, oder, nicht, wenn dann), Quantoren (für alle, es gibt) und vollständige Induktion. Das ist Stoff jeder Einführung in die diskrete Mathematik. Jede Mission erklärt das Nötige noch einmal kurz, Sie müssen es also nicht perfekt beherrschen.</li>
+<li><strong>Neugier und etwas Geduld.</strong> Lean ist streng. Wenn ein Beweis nicht gleich klappt, ist das normal und kein Zeichen dafür, dass Sie es nicht können.</li>
+</ul>
+<p>Lean-Kenntnisse brauchen Sie nicht. Alles, was Sie über Lean wissen müssen, lernen Sie unterwegs.</p>
+<h5>So funktioniert es</h5>
+<ol>
+<li>Öffnen Sie eine Mission und klicken Sie auf den Link. Der Code steht schon im Editor.</li>
+<li>Lesen Sie die Kommentare (grau) und klicken Sie auf die Zeilen. Rechts sehen Sie, was Lean dazu sagt.</li>
+<li>Ersetzen Sie jedes <code>sorry</code> durch Ihre Lösung. Solange noch ein <code>sorry</code> drin ist, zeigt Lean eine gelbe Warnung.</li>
+<li>Wenn rechts keine roten Fehler und keine gelben <code>sorry</code>-Warnungen mehr stehen, klicken Sie in die letzte Zeile der Datei (<code>#mission …</code>). Dort steht dann Ihr Code <code>LEMMA-XXXXX</code>.</li>
+<li>Geben Sie den Code unten auf der Seite der Mission ein. Dann wird die nächste Mission freigeschaltet. Ihr Fortschritt wird nur in Ihrem Browser gespeichert.</li>
+</ol>
+<p><strong>Beim ersten Öffnen</strong> zeigt live.lean-lang.org rechts oben einen Hinweis „Can I Trust This Proof?“. Klicken Sie auf „Don't show this again“, dann ist er weg. Der Hinweis hat übrigens einen ernsten Hintergrund: Lean prüft, ob ein Beweis stimmt, aber nicht, ob die Aussage die gemeinte ist. Fremden Beweisen sollte man deshalb nicht blind vertrauen.</p>
+<p><strong>Tipp:</strong> Laden Sie die Seite nicht neu, sonst ist Ihr Code weg. Kopieren Sie ihn vorher in eine Datei.</p>
+<h5>Die Missionen</h5>
+<table class="table table-sm"><thead><tr><th>Mission</th><th>Thema</th><th>Mathematischer Hintergrund</th></tr></thead><tbody>
+<tr><td>0</td><td>Hallo Lean: rechnen, Funktionen, erster Beweis</td><td></td></tr>
+<tr><td>1</td><td>Rekursion und Tests</td><td>Anzahl der Teilmengen</td></tr>
+<tr><td>2</td><td>Beweise sind Programme</td><td>Aussagenlogik</td></tr>
+<tr><td>3</td><td>Quantoren</td><td>Prädikatenlogik, Gegenbeispiele</td></tr>
+<tr><td>4</td><td>Induktion ist Rekursion</td><td>Vollständige Induktion</td></tr>
+<tr><td>5</td><td>Ausblick: Mathlib, Euklid, Riemann</td><td>Primzahlen, Widerspruchsbeweis</td></tr>
+</tbody></table>
+<p>Hängen Sie fest? Unter jeder Aufgabe in der Lean-Datei steht eine Zeile wie <code>-- #tipp 2 1</code>. Löschen Sie die zwei Striche am Anfang, dann zeigt Lean einen Tipp. Es gibt zwei Tipps pro Aufgabe und als dritte Stufe die Lösung dieser Aufgabe. Probieren Sie es aber erst selbst, auch wenn es eine Weile dauert. Steckenbleiben gehört dazu.</p>
+</div>
+  <h5>Ihr Fortschritt</h5>
+  <p><span id="lb-count">0</span> von 6 Missionen geschafft. <button id="lb-reset" class="btn btn-sm btn-outline-secondary">Fortschritt zurücksetzen</button></p>
+  <ul class="lb-list">
+  <li data-m="0"><span class="lb-state"></span> <a href="m0.html">Mission 0: Hallo Lean</a></li>
+  <li data-m="1"><span class="lb-state"></span> <a href="m1.html">Mission 1: Rekursion</a></li>
+  <li data-m="2"><span class="lb-state"></span> <a href="m2.html">Mission 2: Beweise sind Programme</a></li>
+  <li data-m="3"><span class="lb-state"></span> <a href="m3.html">Mission 3: Quantoren</a></li>
+  <li data-m="4"><span class="lb-state"></span> <a href="m4.html">Mission 4: Induktion ist Rekursion</a></li>
+  <li data-m="5"><span class="lb-state"></span> <a href="m5.html">Mission 5: Ausblick</a></li>
+  <li data-m="6"><span class="lb-state"></span> <a href="geschafft.html">Geschafft!</a></li>
+  </ul>
+  <p><a class="btn btn-primary" href="m0.html">Los geht's: Mission 0 →</a></p>
+</div>
+<script src="leanbot.js"></script>
+
+</main>
+<footer>David Sabel · <a href="https://www.cs.hs-rm.de/~sabel/funwithai/index.html">Fun with AI</a> · <a href="https://davidsabel.de">Impressum &amp; Datenschutz</a></footer>
+</body></html>
